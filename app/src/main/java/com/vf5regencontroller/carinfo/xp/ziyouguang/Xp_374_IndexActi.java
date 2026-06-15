@@ -1,0 +1,46 @@
+package com.vf5regencontroller.carinfo.xp.ziyouguang;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import com.vf5regencontroller.canbus.BaseActivity;
+import com.vf5regencontroller.canbus.R;
+
+/* JADX INFO: loaded from: classes.dex */
+public class Xp_374_IndexActi extends BaseActivity {
+    @Override // com.vf5regencontroller.canbus.BaseActivity, android.app.Activity
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.layout_daqienuoji_xp_index);
+        ((Button) findViewById(R.id.wc_geshitu_btn_trip)).setOnClickListener(new View.OnClickListener() { // from class: com.vf5regencontroller.carinfo.xp.ziyouguang.Xp_374_IndexActi.1
+            @Override // android.view.View.OnClickListener
+            public void onClick(View v) {
+                try {
+                    Intent intent = new Intent();
+                    intent.setClass(Xp_374_IndexActi.this, Xp_374_CarCD.class);
+                    Xp_374_IndexActi.this.startActivity(intent);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+        ((Button) findViewById(R.id.wc_geshitu_btn_setting)).setOnClickListener(new View.OnClickListener() { // from class: com.vf5regencontroller.carinfo.xp.ziyouguang.Xp_374_IndexActi.2
+            @Override // android.view.View.OnClickListener
+            public void onClick(View v) {
+                try {
+                    Intent intent = new Intent();
+                    intent.setClass(Xp_374_IndexActi.this, Xp_374_FunctionlActi.class);
+                    Xp_374_IndexActi.this.startActivity(intent);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    @Override // com.vf5regencontroller.canbus.BaseActivity, android.app.Activity
+    protected void onResume() {
+        super.onResume();
+    }
+}

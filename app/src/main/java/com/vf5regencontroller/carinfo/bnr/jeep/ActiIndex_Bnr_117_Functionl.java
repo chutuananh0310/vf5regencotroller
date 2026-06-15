@@ -1,0 +1,42 @@
+package com.vf5regencontroller.carinfo.bnr.jeep;
+
+import android.app.Fragment;
+import android.os.Bundle;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
+import com.vf5regencontroller.adapter.AdapterCarInfo;
+import com.vf5regencontroller.canbus.BaseActivityForFragment;
+import com.vf5regencontroller.canbus.R;
+import com.vf5regencontroller.entity.CarInfo;
+import java.util.ArrayList;
+import java.util.List;
+
+/* JADX INFO: loaded from: classes.dex */
+public class ActiIndex_Bnr_117_Functionl extends BaseActivityForFragment {
+    List<CarInfo> mList = new ArrayList();
+    List<Fragment> mFrags = new ArrayList();
+    int[] titles = {R.string.jeep_carcd, R.string.vehicle_personalization};
+
+    @Override // com.vf5regencontroller.canbus.BaseActivityForFragment, android.app.Activity
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.layout_list);
+        initValue();
+        ((ListView) findViewById(R.id.list_carinfo)).setAdapter((ListAdapter) new AdapterCarInfo(this, this.mList));
+        ((TextView) findViewById(R.id.tv_car_title)).setVisibility(0);
+        ((TextView) findViewById(R.id.tv_car_title)).setText(R.string.wc_jianianhua_settings_title);
+    }
+
+    private void initValue() {
+        Fragment frag = new CDFragment();
+        this.mFrags.add(frag);
+        Fragment frag2 = new IndexFuncFragment();
+        this.mFrags.add(frag2);
+        for (int i = 0; i < this.titles.length; i++) {
+            CarInfo carInfo = new CarInfo(11, 0, getString(this.titles[i]));
+            carInfo.setFragment(this.mFrags.get(i));
+            this.mList.add(carInfo);
+        }
+    }
+}

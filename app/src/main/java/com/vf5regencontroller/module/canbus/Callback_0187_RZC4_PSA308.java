@@ -1,0 +1,60 @@
+package com.vf5regencontroller.module.canbus;
+
+import android.os.RemoteException;
+import com.vf5regencontroller.canbus.JumpPage;
+import com.vf5regencontroller.carinfo.psa_all.PSAOilMileIndexActi;
+import com.vf5regencontroller.ipc.IModuleCallback;
+import com.vf5regencontroller.ui.door.DoorHelper;
+
+/* JADX INFO: loaded from: classes.dex */
+public class Callback_0187_RZC4_PSA308 extends CallbackCanbusBase {
+    public static int mSum = -1;
+    public static int mCurrPage = -1;
+
+    @Override // com.vf5regencontroller.module.canbus.CallbackCanbusBase
+    public void in() {
+        IModuleCallback callback = ModuleCallbackCanbusProxy.getInstance();
+        for (int i = 0; i < 233; i++) {
+            DataCanbus.PROXY.register(callback, i, 1);
+        }
+        DoorHelper.sUcDoorEngine = 0;
+        DoorHelper.sUcDoorFl = 1;
+        DoorHelper.sUcDoorFr = 2;
+        DoorHelper.sUcDoorRl = 3;
+        DoorHelper.sUcDoorRr = 4;
+        DoorHelper.sUcDoorBack = 5;
+        DoorHelper.getInstance().buildUi();
+        for (int i2 = 0; i2 < 6; i2++) {
+            DataCanbus.NOTIFY_EVENTS[i2].addNotify(DoorHelper.getInstance(), 0);
+        }
+    }
+
+    @Override // com.vf5regencontroller.module.canbus.CallbackCanbusBase
+    public void out() {
+        for (int i = 0; i < 6; i++) {
+            DataCanbus.NOTIFY_EVENTS[i].removeNotify(DoorHelper.getInstance());
+        }
+        DoorHelper.getInstance().destroyUi();
+    }
+
+    @Override // com.vf5regencontroller.ipc.IModuleCallback
+    public void update(int updateCode, int[] ints, float[] flts, String[] strs) throws RemoteException {
+        if (updateCode >= 0 && updateCode < 233) {
+            if (updateCode == 111) {
+                HandlerCanbus.update(updateCode, ints);
+                int value = DataCanbus.DATA[111];
+                if (value == 1 && !PSAOilMileIndexActi.mIsFront) {
+                    JumpPage.startActivity("com.vf5regencontroller.canbus", "com.vf5regencontroller.carinfo.biaozhi408.BZ408OilMileIndexActi");
+                    return;
+                } else {
+                    if (value == 0 && PSAOilMileIndexActi.mIsFront && PSAOilMileIndexActi.mInstance != null) {
+                        PSAOilMileIndexActi.mInstance.finish();
+                        return;
+                    }
+                    return;
+                }
+            }
+            HandlerCanbus.update(updateCode, ints);
+        }
+    }
+}

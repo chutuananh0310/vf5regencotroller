@@ -1,0 +1,54 @@
+package com.vf5regencontroller.module.canbus;
+
+import android.os.RemoteException;
+import com.vf5regencontroller.canbus.TheApp;
+import com.vf5regencontroller.ipc.IModuleCallback;
+import com.vf5regencontroller.ui.air.AirHelper;
+import com.vf5regencontroller.ui.air.Air_0452_XP1_Fiat_All;
+import com.vf5regencontroller.ui.door.DoorHelper;
+
+/* JADX INFO: loaded from: classes.dex */
+public class Callback_0452_XP_Fiat_All extends CallbackCanbusBase {
+    public static final int U_CNT_MAX = 94;
+
+    @Override // com.vf5regencontroller.module.canbus.CallbackCanbusBase
+    public void in() {
+        IModuleCallback callback = ModuleCallbackCanbusProxy.getInstance();
+        for (int i = 0; i < 94; i++) {
+            DataCanbus.PROXY.register(callback, i, 1);
+        }
+        DoorHelper.sUcDoorEngine = 0;
+        DoorHelper.sUcDoorFl = 1;
+        DoorHelper.sUcDoorFr = 2;
+        DoorHelper.sUcDoorRl = 3;
+        DoorHelper.sUcDoorRr = 4;
+        DoorHelper.sUcDoorBack = 5;
+        AirHelper.getInstance().buildUi(new Air_0452_XP1_Fiat_All(TheApp.getInstance()));
+        for (int i2 = 10; i2 < 93; i2++) {
+            DataCanbus.NOTIFY_EVENTS[i2].addNotify(AirHelper.SHOW_AND_REFRESH, 0);
+        }
+        DoorHelper.getInstance().buildUi();
+        for (int i3 = 0; i3 < 6; i3++) {
+            DataCanbus.NOTIFY_EVENTS[i3].addNotify(DoorHelper.getInstance(), 0);
+        }
+    }
+
+    @Override // com.vf5regencontroller.module.canbus.CallbackCanbusBase
+    public void out() {
+        for (int i = 0; i < 6; i++) {
+            DataCanbus.NOTIFY_EVENTS[i].removeNotify(DoorHelper.getInstance());
+        }
+        for (int i2 = 10; i2 < 93; i2++) {
+            DataCanbus.NOTIFY_EVENTS[i2].removeNotify(AirHelper.SHOW_AND_REFRESH);
+        }
+        AirHelper.getInstance().destroyUi();
+        DoorHelper.getInstance().destroyUi();
+    }
+
+    @Override // com.vf5regencontroller.ipc.IModuleCallback
+    public void update(int updateCode, int[] ints, float[] flts, String[] strs) throws RemoteException {
+        if (updateCode >= 0) {
+            HandlerCanbus.update(updateCode, ints);
+        }
+    }
+}
