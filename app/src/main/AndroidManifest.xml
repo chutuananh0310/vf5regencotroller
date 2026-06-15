@@ -37,7 +37,7 @@
         </activity>
 
         <service
-            android:name=".canbus.Vf5RegenService"
+            android:name=".Vf5RegenService"
             android:enabled="true"
             android:exported="true"
             android:foregroundServiceType="specialUse"

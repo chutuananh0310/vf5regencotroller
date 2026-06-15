@@ -12,9 +12,6 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.vf5regencontroller.canbus.Vf5RegenService
 
 
 class MainActivity : AppCompatActivity() {

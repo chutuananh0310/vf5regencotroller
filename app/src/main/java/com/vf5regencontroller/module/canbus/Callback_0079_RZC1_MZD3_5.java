@@ -1,5 +1,0 @@
-package com.vf5regencontroller.module.canbus;
-
-/* JADX INFO: loaded from: classes.dex */
-public class Callback_0079_RZC1_MZD3_5 extends Callback_0096_RZC1_FML {
-}

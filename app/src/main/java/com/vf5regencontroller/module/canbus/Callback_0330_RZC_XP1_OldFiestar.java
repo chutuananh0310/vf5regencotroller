@@ -1,5 +1,0 @@
-package com.vf5regencontroller.module.canbus;
-
-/* JADX INFO: loaded from: classes.dex */
-public class Callback_0330_RZC_XP1_OldFiestar extends Callback_0334_RZC_XP1_Focus2015 {
-}
