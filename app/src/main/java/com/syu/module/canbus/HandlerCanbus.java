@@ -9,8 +9,13 @@ public class HandlerCanbus {
     private static final IUiNotify NTF_CANBUS_ID = new IUiNotify() { // from class: com.syu.module.canbus.HandlerCanbus.1
         @Override // com.syu.module.IUiNotify
         public void onNotify(int updateCode, int[] ints, float[] flts, String[] strs) {
-            CallbackCanbusBase callbackCanbus = HandlerCanbus.getCallbackCanbusById(DataCanbus.DATA[updateCode]);
-            ModuleCallbackCanbusProxy.getInstance().setCallbackCanbus(callbackCanbus);
+            try
+            {
+                CallbackCanbusBase callbackCanbus = HandlerCanbus.getCallbackCanbusById(DataCanbus.DATA[updateCode]);
+                ModuleCallbackCanbusProxy.getInstance().setCallbackCanbus(callbackCanbus);
+            } catch (Throwable t) {
+                // Bỏ qua mọi lỗi phát sinh ở đây để bảo vệ, không cho làm sập luồng Binder của xe
+            }
         }
     };
 
@@ -72,6 +77,7 @@ public class HandlerCanbus {
             Method dump skipped, instruction units count: 11226
             To view this dump change 'Code comments level' option to 'DEBUG'
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.syu.module.canbus.HandlerCanbus.getCallbackCanbusById(int):com.syu.module.canbus.CallbackCanbusBase");
+//        throw new UnsupportedOperationException("Method not decompiled: com.syu.module.canbus.HandlerCanbus.getCallbackCanbusById(int):com.syu.module.canbus.CallbackCanbusBase");
+        return null;
     }
 }

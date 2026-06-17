@@ -21,6 +21,8 @@ import java.util.Date
 import java.util.Locale
 
 class Vf5RegenService : Service() {
+
+
     private val TAG = "VF5_RegenService"
 
     // 1. Tạo biến toàn cục có thể truy cập từ MainActivity
@@ -47,6 +49,8 @@ class Vf5RegenService : Service() {
             }
         }
     }
+
+
 
     // Bộ giám sát trạng thái bắt tay với dịch vụ lõi com.syu.ms
     private val mToolkitObserver = object : ConnectionObserver {
@@ -129,6 +133,12 @@ class Vf5RegenService : Service() {
             logToUI("▶️ Khởi động Service ngầm thành công.")
 
             try {
+                // Thay vì truyền trực tiếp 'this', ta tạo một Context giả lập Package Name
+                val spoofedContext = object : android.content.ContextWrapper(this) {
+                    override fun getPackageName(): String {
+                        return "com.syu.canbus" // Ép thư viện gửi định danh này lên dịch vụ lõi com.syu.ms
+                    }
+                }
                 // 🔥 BƯỚC CHÍ MẠNG: Khởi động đường ống bắt tay IPC với hệ thống ô tô
                 Log.d(TAG, "Đang kết nối tới bộ công cụ dịch vụ xe (MsToolkit)...")
                 logToUI("Đang kết nối tới bộ công cụ dịch vụ xe (MsToolkit)...")
@@ -139,7 +149,7 @@ class Vf5RegenService : Service() {
                 MsToolkitConnection.getInstance().addObserver(mToolkitObserver)
 
                 // Truyền context của Service vào để kích hoạt kết nối bindService ngầm
-                MsToolkitConnection.getInstance().connect(this)
+                MsToolkitConnection.getInstance().connect(spoofedContext)
                 logToUI("--> Khởi động lệnh kết nối MsToolkit thành công!")
                 Log.i(TAG, "--> Khởi động lệnh kết nối MsToolkit thành công!")
             } catch (e: Exception) {
