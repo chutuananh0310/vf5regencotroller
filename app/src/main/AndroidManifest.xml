@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.vf5regencontroller">
-    <!-- package="com.vf5regencontroller" -->
 
     <queries>
         <package android:name="com.syu.ms" />
